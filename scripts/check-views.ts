@@ -1,0 +1,25 @@
+import { getOrgView, getIndividualView } from "../lib/data";
+import { DEFAULT_FILTERS } from "../lib/filters";
+(async () => {
+  const t0 = Date.now();
+  const o = await getOrgView(DEFAULT_FILTERS);
+  console.log("org ms", Date.now() - t0);
+  const t1 = Date.now();
+  await getOrgView({ ...DEFAULT_FILTERS, site: "PH", range: 4 });
+  console.log("org (cached) ms", Date.now() - t1);
+  console.log(JSON.stringify(o.kpis.map((k) => [k.metric, k.value, k.secondary, k.targetText, k.delta, k.status]), null, 0));
+  console.log(JSON.stringify(o.alerts));
+  console.log(JSON.stringify(o.byLevel));
+  console.log(JSON.stringify(o.teamScatter.map((t) => [t.team, t.throughput, t.pctComplete, t.size])));
+  console.log(JSON.stringify(o.aging), JSON.stringify(o.slowFacilities.slice(0, 3)));
+  console.log(JSON.stringify(o.funnel));
+  console.log(JSON.stringify(o.ramp.rows));
+  console.log(JSON.stringify(o.retention));
+  console.log(JSON.stringify(o.siteCompare));
+  console.log(JSON.stringify(o.leads.slice(0, 4)));
+  console.log(JSON.stringify(o.mentorCapacity.slice(-3)), JSON.stringify(o.leadBench));
+  console.log(JSON.stringify(o.aiReview.slice(-2)), JSON.stringify(o.touches.slice(-1)));
+  console.log("payload KB", (JSON.stringify(o).length / 1024).toFixed(1));
+  const i = await getIndividualView(DEFAULT_FILTERS);
+  console.log(JSON.stringify({ ...i, queue: i?.queue.slice(0, 2) }, null, 0));
+})();

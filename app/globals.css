@@ -1,0 +1,95 @@
+@import "tailwindcss";
+
+/* Codes Health Retrieval Ops: calm, editorial palette */
+@theme {
+  --color-ink: #1c1c1a;
+  --color-ink-2: #3a3833;
+  --color-muted: #6b665c;
+  --color-faint: #a39e92;
+  --color-cream: #ece9e0;
+  --color-paper: #f2efe8;
+  --color-panel: #ffffff;
+  --color-line: #e3ded3;
+  --color-line-dark: #3a3833;
+  --color-terra: #c0693f; /* fills, marks, active states */
+  --color-terra-ink: #a9552d; /* small terracotta text on light (5.2:1) */
+  --color-terra-light: #d9895f; /* terracotta text on dark (6.3:1) */
+  --color-terra-wash: #f6e7de;
+  --color-kraft: #a47551;
+  --color-steel: #3d6f9e; /* secondary series */
+  --color-sage: #5e7a5a;
+  --color-sage-ink: #4f6b4c;
+  --color-sage-wash: #e7ede4;
+  --color-rust: #a4442b;
+  --color-rust-ink: #9e3d25;
+  --color-rust-wash: #f5e2dc;
+
+  --font-serif: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  --font-sans: var(--font-inter), Inter, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), "JetBrains Mono", ui-monospace, monospace;
+}
+
+html {
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+
+body {
+  font-family: var(--font-sans);
+  font-feature-settings: "tnum" 1, "cv11" 1;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* All numbers line up */
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Labels: small uppercase letter-spaced sans */
+.eyebrow {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* Headings: light serif, all caps, generous tracking */
+.display {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1.05;
+  font-variant-numeric: lining-nums;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-terra);
+  outline-offset: 2px;
+}
+
+/* Native selects on the dark bar */
+select.filter-select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23ECE9E0' stroke-width='1.2' fill='none'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  padding-right: 28px;
+}
+select.filter-select option {
+  color: #1c1c1a;
+  background: #fff;
+}
+
+/* Recharts: no focus box on SVG wrappers when clicked with mouse */
+.recharts-wrapper:focus,
+.recharts-surface:focus {
+  outline: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
